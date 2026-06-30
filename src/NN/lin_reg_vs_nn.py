@@ -1,6 +1,6 @@
 from implementation.model import Model
-from linear_regression.LinearRegression import LinearRegression
-from data import x_train, x_test, y_train_categorical, y_test_categorical, y_test, y_train
+from src.linear_regression.LinearRegression import LinearRegression
+from data import x_train, x_test, y_test_categorical, y_test, y_train
 
 reg = LinearRegression()
 reg.train(x_train, y_train)

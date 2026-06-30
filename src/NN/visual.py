@@ -1,6 +1,6 @@
-from NN.implementation.model import Model
-from NN.data import x_test, y_test_categorical
-from NN.implementation.affineTransform import AffineTransform
+from src.NN.implementation.model import Model
+from src.NN.data import x_test, y_test_categorical
+from src.NN.implementation.affineTransform import AffineTransform
 import matplotlib.pyplot as plt
 import numpy as np
 
