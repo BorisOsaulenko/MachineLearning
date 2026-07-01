@@ -1,9 +1,14 @@
+from typing import override
 import numpy as np
-import pathlib
 import pickle
-from .affineTransform import AffineTransform
+from src.NN.implementation.affineTransform import AffineTransform
+from src.Model import Model
+from pathlib import Path
 
-class Model:
+
+class NeuralNetwork(Model):
+    model_path = Path(__file__).parent / "model.pkl"
+    
     batch_size = 100
     
     layers = [
@@ -16,10 +21,11 @@ class Model:
     
     def __sigmoid(self, x):
         return 1 / (1 + np.exp(-x))
-    
+
     def __sigmoid_derivative(self, x):
         return self.__sigmoid(x) * (1 - self.__sigmoid(x))
-    
+
+    @override
     def predict(self, x):
         self.layer_input_activation = [x]
         self.layer_input_pre_activation = [x]
@@ -35,12 +41,14 @@ class Model:
     def predict_one(self, x):
         return np.argmax(self.predict(x))
     
+    @override
     def save_model(self):
-        with open("./implementation/model.pkl", "wb") as f:
+        with open(self.model_path, "wb") as f:
             pickle.dump(self.layers, f)
     
+    @override
     def load_model(self):
-        with open("./implementation/model.pkl", "rb") as f:
+        with open(self.model_path, "rb") as f:
             self.layers = pickle.load(f)
     
     def MSE_one(self, X, Y):
@@ -53,6 +61,7 @@ class Model:
 
         return right / len(X)
 
+    @override
     def MSE(self, X, Y):
         error_sum = 0
         n = len(X)

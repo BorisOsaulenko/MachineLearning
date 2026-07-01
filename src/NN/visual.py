@@ -1,10 +1,11 @@
-from src.NN.implementation.model import Model
+from src.NN.implementation.NeuralNetwork import Model
 from src.NN.data import x_test, y_test_categorical
 from src.NN.implementation.affineTransform import AffineTransform
 import matplotlib.pyplot as plt
+from src.NN.implementation.NeuralNetwork import NeuralNetwork
 import numpy as np
 
-m = Model()
+m = NeuralNetwork()
 m.load_model()
 
 

@@ -11,7 +11,7 @@ X_test = np.array(dataset['test']['img'])
 Y_test = np.array(dataset['test']['label'])
 
 reg = LinearRegression()
-reg.train(X_train.reshape((X_train.shape[0], -1)), Y_train)
+reg.load_model()
+reg.save_model()
 
-print(reg.weights)
-print(reg.MSE(X_test.reshape((X_test.shape[0], -1)), Y_test))
+print(reg.correct_predictions_percent(X_test.reshape((X_test.shape[0], -1)), Y_test, 0.5))
