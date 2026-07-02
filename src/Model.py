@@ -4,17 +4,14 @@ from src.layer.layer import Layer
 from src.loss.loss import Loss
 from collections.abc import Sequence
 from numpy.typing import NDArray
-from src.lr_scheduler.scheduler import LRScheduler
 
 class Model(ABC):
     layers: Sequence[Layer]
     loss: Loss
-    scheduler: LRScheduler
     
-    def __init__(self, layers: Sequence[Layer], l: Loss, scheduler: LRScheduler) -> None:
+    def __init__(self, layers: Sequence[Layer], l: Loss) -> None:
         self.layers = layers
         self.loss = l
-        self.scheduler = scheduler
         
     def predict(self, x: NDArray[np.float64]) -> NDArray[np.float64]:
         curr = x
@@ -45,7 +42,7 @@ class Model(ABC):
         layer = self.layers[0]
         delta = layer.backward(delta, x, x)
     
-    def train(self, X: NDArray[np.float64], Y: NDArray[np.float64], epochs: int, learning_rate: np.float64, batch_size: int = 32):
+    def train(self, X: NDArray[np.float64], Y: NDArray[np.float64], epochs: int, batch_size: int = 32):
         print("Initial mean_loss:", self.mean_loss(X, Y))
         
         for epoch in range(epochs):
@@ -56,13 +53,10 @@ class Model(ABC):
                     self._backpropagate(x, y)
                     
                 for layer in self.layers:
-                    learning_rate = self.scheduler.get_learning_rate(epoch)
-                    layer.update_params(learning_rate / batch_size)
+                    layer.update_params()
                
             mean_loss = self.mean_loss(X, Y)
-            self.scheduler.register_validation_loss(mean_loss)
-            
-            print(f"Epoch {epoch}/{epochs}, mean_loss: {mean_loss}, learning_rate: {learning_rate}")
+            print(f"Epoch {epoch}/{epochs}, mean_loss: {mean_loss}")
 
     def save_model(self, path: str):
         np.save(path, [layer.get_params() for layer in self.layers])

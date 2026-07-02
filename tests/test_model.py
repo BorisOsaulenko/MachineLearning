@@ -1,9 +1,10 @@
 import numpy as np
 from typing import cast
-from src.Model import Model
+from src.model import Model
 from src.layer.activation.activation import Activation
 from src.layer.affine_activation import AffineTransform
 from src.loss.loss import Loss
+from src.optimizer.adam import Adam
 
 
 def test_linear_regression_recovers_true_weights():
@@ -16,13 +17,12 @@ def test_linear_regression_recovers_true_weights():
     Y = X @ true_weights + true_bias + noise
 
     AffineTransform.rng = np.random.default_rng(0)
-    model = Model([AffineTransform(4, 1, Activation.identity())], Loss.mse())
+    model = Model([AffineTransform(4, 1, Activation.identity(), Adam)], Loss.mse())
 
     model.train(
         X,
         Y[:, None],
         epochs=200,
-        learning_rate=0.01,
         batch_size=32,
     )
 
